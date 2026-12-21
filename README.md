@@ -28,6 +28,14 @@ The current deliverable is a read-only frontend scaffold backed by local starter
 - Screenshots: no dedicated screenshot gallery is currently maintained in this README.
 
 
+
+## Automated checks
+
+[![Application checks](https://github.com/MarikaMatala/The-Cultured-Vault/actions/workflows/application-checks.yml/badge.svg)](https://github.com/MarikaMatala/The-Cultured-Vault/actions/workflows/application-checks.yml)
+[![Browser quality checks](https://github.com/MarikaMatala/The-Cultured-Vault/actions/workflows/browser-quality.yml/badge.svg)](https://github.com/MarikaMatala/The-Cultured-Vault/actions/workflows/browser-quality.yml)
+
+GitHub Actions runs formatting, ESLint, TypeScript type checking, Node.js catalogue tests, the production build, Python catalogue validation and Python unit tests. A separate Playwright workflow checks the production frontend in Chromium, runs axe-core accessibility checks, and validates local documentation links. Automated accessibility checks are a baseline and do not constitute a complete WCAG audit.
+
 ## Project goals
 
 - Build a cross-media catalogue rather than a film-only tracker.
