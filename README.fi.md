@@ -6,7 +6,7 @@ The Cultured Vault on avoimen lähdekoodin pohja henkilökohtaiselle kulttuuriar
 
 Projektissa pidetään erillään kolme näkökulmaa: asennuksen ylläpitäjän toimituksellinen sisältö, jokaisen jäsenen henkilökohtaiset mielipiteet ja yhteisön yhteiset keskiarvot. Puuttuvaa arviota ei tulkita nollaksi, eikä yhteisön keskiarvo saa koskaan korvata yksittäisen käyttäjän omaa arviota.
 
-> **Projektin tila:** ensimmäinen käynnistettävä käyttöliittymärunko on nyt repositoriossa. Se sisältää responsiivisen suomen- ja englanninkielisen katalogidemon, joka käyttää 93 teoksen `data/catalog-seed.json`-aloitusdataa. Sovellus on vain luku -tilassa: kirjautumista, henkilökohtaisia kirjastoja, arvioita, arvosteluja, katalogin API:a tai tuotantojulkaisua ei ole yhdistetty. Olemassa olevat Supabase-migraatiot ovat lähdekoodissa, mutta niitä ei ole ajettu tuotantotietokantaan.
+> **Projektin tila:** ensimmäinen käynnistettävä käyttöliittymärunko on nyt repositoriossa. Se sisältää responsiivisen suomen- ja englanninkielisen katalogidemon, joka käyttää 93 teoksen `data/catalog-seed.json`-aloitusdataa. Sovellus on vain luku -tilassa: kirjautumista, käyttäjätilejä, henkilökohtaisia kirjastoja, yhteisöarvioita, katalogin API:a tai tuotantojulkaisua ei ole yhdistetty. Sivuston ylläpitäjän julkaistut omat arvostelut näytetään erillisestä staattisesta datatiedostosta. Olemassa olevat Supabase-migraatiot ovat lähdekoodissa, mutta niitä ei ole ajettu tuotantotietokantaan.
 
 ## Projektin tavoitteet
 
@@ -69,6 +69,7 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 | `lib/config.ts`            | Asennuksen julkisen brändin ja oletuskielen asetukset            |
 | `lib/i18n.ts`              | Suomen- ja englanninkieliset käyttöliittymätekstit               |
 | `data/catalog-seed.json`   | Julkinen toimituksellinen aloituskatalogi (93 esimerkkiteosta)   |
+| `data/creator-reviews.json` | Sivuston ylläpitäjän julkaistujen arvostelujen erillinen arkisto |
 | `tests/catalogue.test.mjs` | Node.js-testit aloituskatalogin eheydelle                        |
 | `src/cultured_vault/`      | Python-katalogin validointi- ja normalisointityökalut            |
 | `supabase/migrations/`     | PostgreSQL-skeema ja rivitason käyttöoikeuksien perustat         |
