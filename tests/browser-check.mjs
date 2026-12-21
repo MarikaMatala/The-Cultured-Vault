@@ -21,7 +21,7 @@ import AxeBuilder from "@axe-core/playwright";
       ["critical", "serious"].includes(item.impact),
     );
     if (blocking.length) {
-      const details = blocking.map((item) => `${item.id}: ${item.help} (${item.nodes.length} element(s))`).join("\n");
+      const details = blocking.flatMap((item) => item.nodes.map((node) => `${item.id}: ${item.help} | ${node.target.join(", ")} | ${node.failureSummary || node.html}`)).join("\n");
       throw new Error(`axe found serious or critical accessibility issues:\n${details}`);
     }
 
