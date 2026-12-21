@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { AppConfig, Locale } from "@/lib/config";
 import type { CatalogueEntry } from "@/lib/catalogue";
+import creatorReviews from "@/data/creator-reviews.json";
 import { messages, type CategoryKey } from "@/lib/i18n";
 
 interface VaultAppProps {
@@ -17,6 +18,19 @@ interface VaultAppProps {
 }
 
 type SortOrder = "title" | "newest";
+type ReviewSortOrder = "title" | "newest" | "rating-high" | "rating-low";
+
+interface CreatorReview {
+  id: string;
+  title: string;
+  originalTitle?: string;
+  mediaType: string;
+  releaseYear: number;
+  creator?: string;
+  genres: string[];
+  rating: number;
+  review: string;
+}
 
 const categoryKeys: CategoryKey[] = [
   "all",
@@ -87,6 +101,10 @@ export function VaultApp({ config, entries }: VaultAppProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryKey>("all");
   const [query, setQuery] = useState("");
   const [sortOrder, setSortOrder] = useState<SortOrder>("title");
+  const [reviewQuery, setReviewQuery] = useState("");
+  const [reviewMediaType, setReviewMediaType] = useState("all");
+  const [reviewSortOrder, setReviewSortOrder] = useState<ReviewSortOrder>("newest");
+  const [reviewPage, setReviewPage] = useState(1);
   const t = messages[locale];
 
   useEffect(() => {
@@ -131,6 +149,48 @@ export function VaultApp({ config, entries }: VaultAppProps) {
     });
   }, [activeCategory, entries, locale, query, sortOrder]);
 
+  const visibleReviews = useMemo(() => {
+    const normalizedQuery = reviewQuery.trim().toLocaleLowerCase(locale === "fi" ? "fi-FI" : "en-US");
+    const filtered = (creatorReviews as CreatorReview[]).filter((review) => {
+      if (reviewMediaType !== "all" && review.mediaType !== reviewMediaType) {
+        return false;
+      }
+
+      if (!normalizedQuery) {
+        return true;
+      }
+
+      const searchableText = [
+        review.title,
+        review.originalTitle,
+        review.creator,
+        review.mediaType,
+        ...review.genres,
+        review.review,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLocaleLowerCase(locale === "fi" ? "fi-FI" : "en-US");
+
+      return searchableText.includes(normalizedQuery);
+    });
+
+    return filtered.sort((first, second) => {
+      if (reviewSortOrder === "newest") return second.releaseYear - first.releaseYear;
+      if (reviewSortOrder === "rating-high") return second.rating - first.rating;
+      if (reviewSortOrder === "rating-low") return first.rating - second.rating;
+      return first.title.localeCompare(second.title, locale === "fi" ? "fi-FI" : "en-US");
+    });
+  }, [locale, reviewMediaType, reviewQuery, reviewSortOrder]);
+
+  const reviewsPerPage = 6;
+  const reviewPageCount = Math.max(1, Math.ceil(visibleReviews.length / reviewsPerPage));
+  const paginatedReviews = visibleReviews.slice(
+    (reviewPage - 1) * reviewsPerPage,
+    reviewPage * reviewsPerPage,
+  );
+  const reviewResultLabel = visibleReviews.length === 1 ? t.resultSingular : t.resultPlural;
+
   const resultLabel = visibleEntries.length === 1 ? t.resultSingular : t.resultPlural;
 
   function clearFilters() {
@@ -158,6 +218,7 @@ export function VaultApp({ config, entries }: VaultAppProps) {
 
           <nav className="primary-nav" aria-label={t.navLabel}>
             <a href="#catalogue">{t.explore}</a>
+            <a href="#my-reviews">{t.creatorReviews}</a>
             <a href="#about">{t.about}</a>
             <a href="#status">{t.projectStatus}</a>
             <a href="/legal">Privacy and copyright / Tietosuoja ja tekijänoikeudet</a>
@@ -336,6 +397,115 @@ export function VaultApp({ config, entries }: VaultAppProps) {
             </div>
           )}
         </div>
+      </section>
+
+      <section id="my-reviews" className="shell reviews-section" aria-labelledby="reviews-title">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">{t.reviewsEyebrow}</span>
+            <h2 id="reviews-title">{t.creatorReviews}</h2>
+            <p>{t.reviewsDescription}</p>
+          </div>
+          <div className="result-count" aria-live="polite">
+            {visibleReviews.length} <span>{reviewResultLabel}</span>
+          </div>
+        </div>
+
+        <div className="review-tools">
+          <label className="search-field">
+            <span className="search-symbol" aria-hidden="true">⌕</span>
+            <span className="sr-only">{t.reviewSearchLabel}</span>
+            <input
+              type="search"
+              value={reviewQuery}
+              onChange={(event) => {
+                setReviewQuery(event.target.value);
+                setReviewPage(1);
+              }}
+              placeholder={t.reviewSearchPlaceholder}
+            />
+          </label>
+
+          <label className="sort-field">
+            <span className="sr-only">{t.reviewMediaFilterLabel}</span>
+            <select
+              value={reviewMediaType}
+              onChange={(event) => {
+                setReviewMediaType(event.target.value);
+                setReviewPage(1);
+              }}
+            >
+              <option value="all">{t.allMediaTypes}</option>
+              <option value="film">{t.mediaTypes.film}</option>
+              <option value="animation-film">{t.mediaTypes["animation-film"]}</option>
+              <option value="tv-series">{t.mediaTypes["tv-series"]}</option>
+            </select>
+          </label>
+
+          <label className="sort-field">
+            <span className="sr-only">{t.reviewSortLabel}</span>
+            <select
+              value={reviewSortOrder}
+              onChange={(event) => {
+                setReviewSortOrder(event.target.value as ReviewSortOrder);
+                setReviewPage(1);
+              }}
+            >
+              <option value="newest">{t.sortNewest}</option>
+              <option value="title">{t.sortAlphabetical}</option>
+              <option value="rating-high">{t.ratingHighest}</option>
+              <option value="rating-low">{t.ratingLowest}</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="review-grid">
+          {paginatedReviews.length > 0 ? (
+            paginatedReviews.map((review, index) => (
+              <article className="review-card" key={review.id}>
+                <div className={"review-card-cover " + coverVariant(review.mediaType)}>
+                  <span className="cover-index">{String((reviewPage - 1) * reviewsPerPage + index + 1).padStart(2, "0")}</span>
+                  <span className="cover-edition">{t.creatorReviewLabel}</span>
+                  <span className="cover-title">{review.title}</span>
+                </div>
+                <div className="review-card-content">
+                  <div className="work-card-top">
+                    <span className="type-chip">{mediaTypeLabel(review.mediaType, locale)}</span>
+                    <span className="work-year">{review.releaseYear}</span>
+                  </div>
+                  {review.originalTitle ? <p className="review-original-title">{t.originalTitleLabel}: {review.originalTitle}</p> : null}
+                  {review.creator ? <p className="work-creator">{review.creator}</p> : null}
+                  <div className="review-rating" aria-label={t.ratingLabel.replace("{rating}", String(review.rating))}>
+                    <strong>{review.rating.toFixed(1)}</strong><span>/10</span>
+                  </div>
+                  <p className="review-card-text">{review.review}</p>
+                  {review.genres.length > 0 ? (
+                    <ul className="tag-list" aria-label={t.genresLabel}>
+                      {review.genres.map((genre) => <li key={genre}>{genre}</li>)}
+                    </ul>
+                  ) : null}
+                </div>
+              </article>
+            ))
+          ) : (
+            <div className="empty-state">
+              <h3>{t.noReviewsTitle}</h3>
+              <p>{t.noReviewsDescription}</p>
+            </div>
+          )}
+        </div>
+
+        {reviewPageCount > 1 ? (
+          <nav className="review-pagination" aria-label={t.reviewPaginationLabel}>
+            <button type="button" className="filter-button" disabled={reviewPage === 1} onClick={() => setReviewPage((page) => page - 1)}>
+              {t.previousPage}
+            </button>
+            <span>{t.pageLabel.replace("{current}", String(reviewPage)).replace("{total}", String(reviewPageCount))}</span>
+            <button type="button" className="filter-button" disabled={reviewPage === reviewPageCount} onClick={() => setReviewPage((page) => page + 1)}>
+              {t.nextPage}
+            </button>
+          </nav>
+        ) : null}
       </section>
 
       {/* SECTION 5: project introduction and privacy information. */}

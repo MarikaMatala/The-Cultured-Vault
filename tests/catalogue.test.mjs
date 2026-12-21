@@ -106,3 +106,26 @@ test("optional descriptive metadata fields are strings when present", () => {
     }
   }
 });
+
+
+const creatorReviewsUrl = new URL("../data/creator-reviews.json", import.meta.url);
+const creatorReviews = JSON.parse(readFileSync(fileURLToPath(creatorReviewsUrl), "utf8"));
+
+test("creator reviews are stored separately from the public catalogue", () => {
+  assert.ok(Array.isArray(creatorReviews));
+  assert.ok(creatorReviews.length > 0);
+  assertPublicMetadata(seed);
+  assert.ok(creatorReviews.every((review) => typeof review.review === "string" && review.review.trim()));
+  assert.ok(creatorReviews.every((review) => Number.isFinite(review.rating) && review.rating >= 0 && review.rating <= 10));
+  assert.equal(new Set(creatorReviews.map((review) => review.id)).size, creatorReviews.length);
+});
+
+test("creator review records have supported media types and valid metadata", () => {
+  for (const review of creatorReviews) {
+    assert.ok(supportedMediaTypes.has(review.mediaType), review.mediaType);
+    assert.equal(typeof review.title, "string");
+    assert.ok(review.title.trim().length > 0);
+    assert.ok(Number.isInteger(review.releaseYear));
+    assert.ok(Array.isArray(review.genres));
+  }
+});

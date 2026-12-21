@@ -1,0 +1,29 @@
+[
+  {
+    "id": "spirited-away-2001",
+    "title": "Spirited Away",
+    "originalTitle": "千と千尋の神隠し",
+    "mediaType": "animation-film",
+    "releaseYear": 2001,
+    "creator": "Hayao Miyazaki",
+    "genres": [
+      "Adventure",
+      "Fantasy"
+    ],
+    "rating": 9,
+    "review": "Spirited Away is one of those films I never get tired of watching. I enjoy Studio Ghibli's films, and this is one I have returned to many times.\n\nThe visual world is fascinating, beautifully detailed and full of imagination. Every scene feels carefully crafted, and the atmosphere draws you into its world. The animation has a distinctive charm that makes the film memorable even after repeated viewings.\n\nIt is a wonderful example of visual storytelling and imaginative filmmaking. A film I am always happy to revisit."
+  },
+  {
+    "id": "grifters-2026",
+    "title": "Grifters",
+    "originalTitle": "Ökyhuijarit",
+    "mediaType": "tv-series",
+    "releaseYear": 2026,
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "rating": 6.5,
+    "review": "The series got off to a very promising start. Its premise was intriguing, and the casting raised my expectations. The lead actor did a good job, and the role felt like a natural fit. The actress playing the main character’s mother was also excellent in her role. However, not all of the supporting performances worked equally well. Some felt awkward, overacted and, at times, unnecessarily clichéd. There were also scenes that mainly left me confused. The colour palette and settings were successful and gave the series a distinctive atmosphere. Unfortunately, the overall story lost momentum towards the end. The promising beginning did not carry through to the finish, and the ending felt unsatisfying to me."
+  }
+]
