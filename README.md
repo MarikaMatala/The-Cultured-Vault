@@ -8,6 +8,26 @@ The project keeps three perspectives separate: the instance owner's editorial co
 
 > **Current status:** the first runnable frontend scaffold is now in the repository. It provides a responsive Finnish/English catalogue demo backed by the 93-entry `data/catalog-seed.json` file. The application is read-only: authentication, personal libraries, ratings, reviews, catalogue APIs and production hosting are not connected. The existing Supabase migrations are source-controlled but have not been applied to a hosted production database.
 
+## My role and responsibilities
+
+I am the project creator and primary developer. I defined the product direction and information model, designed the cross-media catalogue concept, and built the initial runnable frontend scaffold. My work includes:
+
+- Structuring the Next.js application and implementing the responsive catalogue interface.
+- Building the Finnish/English interface and public instance configuration.
+- Creating and integrating the starter catalogue data and read-only catalogue source adapter.
+- Developing catalogue validation and test utilities, and adding development commands for linting, type checking, tests and build verification.
+- Designing and documenting the proposed data model, Supabase migration foundation, security boundaries and future backend plan.
+- Maintaining project documentation and separating implemented functionality from roadmap items.
+
+The current deliverable is a read-only frontend scaffold backed by local starter data. Authentication, member libraries, ratings, reviews, catalogue APIs and production database hosting are not connected. Database migrations are present as source-controlled foundations and have not been applied to a hosted production database.
+
+## Screenshots and demo
+
+- **Local application:** run `npm run dev` and open `http://localhost:3000` as described below.
+- **Hosted live demo:** no production deployment is currently connected.
+- Screenshots: no dedicated screenshot gallery is currently maintained in this README.
+
+
 ## Project goals
 
 - Build a cross-media catalogue rather than a film-only tracker.
