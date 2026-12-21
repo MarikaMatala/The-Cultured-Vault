@@ -30,9 +30,8 @@ const AxeBuilder = axeModule.default || axeModule;
     await page.waitForTimeout(150);
     assert.ok((await page.locator("body").innerText()).includes("The"));
 
-    const languageButton = page.getByRole("group").getByRole("button").first();
-    await languageButton.click();
-    assert.ok(["fi", "en"].includes(await page.locator("html").getAttribute("lang")));
+    await page.locator(".locale-switch button").filter({ hasText: "FI" }).click();
+    assert.equal(await page.locator("html").getAttribute("lang"), "fi");
     console.log(`The Cultured Vault browser checks passed (${results.violations.length} non-blocking accessibility violation(s)).`);
   } finally {
     await browser.close();
