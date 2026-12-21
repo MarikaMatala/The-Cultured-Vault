@@ -146,7 +146,7 @@ export function VaultApp({ config, entries }: VaultAppProps) {
       </a>
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href="#top" aria-label={config.appName + " home"}>
+          <a className="brand" href="#top">
             <span className="brand-mark" aria-hidden="true">
               {config.brandMonogram}
             </span>
