@@ -4,11 +4,11 @@
 
 The Cultured Vault is an open-source project exploring a cross-media cultural catalogue for films, television, animation, documentaries, podcasts, music, games, books and comics. The long-term concept includes personal libraries, ratings, reviews, lists and community discovery.
 
-> **Current status:** Read-only bilingual frontend demo backed by 93 seed entries. Authentication, personal libraries, ratings, reviews, catalogue APIs and production hosting are not connected. Supabase migrations are present as source-controlled foundations and have not been applied to a hosted production database.
+> **Current status:** Read-only bilingual frontend demo backed by 93 public catalogue entries. The site creator’s published editorial reviews are shown in a separate static archive. Authentication, visitor accounts, personal libraries, community ratings, catalogue APIs and production hosting are not connected. Supabase migrations are present as source-controlled foundations and have not been applied to a hosted production database.
 
 ## Current demo
 
-The frontend provides a responsive Finnish/English catalogue experience using local seed data. It is a starting point for the broader concept, not a complete community platform.
+The frontend provides a responsive Finnish/English catalogue experience using local seed data. The creator review archive has its own responsive cards, search, media-type filters, sorting and pagination. Review records live in `data/creator-reviews.json`, separately from the public catalogue seed. This is a starting point for the broader concept, not a complete community platform.
 
 **Run locally**
 
