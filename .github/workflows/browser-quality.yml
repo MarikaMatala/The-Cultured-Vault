@@ -1,0 +1,55 @@
+name: Browser quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+
+      - name: Install application dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build application
+        run: npm run build
+
+      - name: Install browser test dependencies
+        run: npm install --no-save --no-package-lock playwright @axe-core/playwright
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start production server and run browser checks
+        env:
+          BASE_URL: http://127.0.0.1:3000/
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/app.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent "$BASE_URL" >/dev/null; then break; fi
+            sleep 2
+          done
+          node tests/browser-check.cjs
+
+      - name: Check local documentation links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --include-fragments README.md README.fi.md docs
+          fail: true
