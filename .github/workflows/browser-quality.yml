@@ -46,7 +46,7 @@ jobs:
             if curl --fail --silent "$BASE_URL" >/dev/null; then break; fi
             sleep 2
           done
-          node tests/browser-check.cjs
+          node tests/browser-check.mjs
 
       - name: Check local documentation links
         uses: lycheeverse/lychee-action@v2
