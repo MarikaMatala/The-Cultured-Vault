@@ -42,13 +42,13 @@ The workflows check formatting, linting, TypeScript, tests, production build, ca
 
 - Keep editorial catalogue content separate from personal opinions and community aggregates.
 - Treat missing ratings as missing data, not as zero.
-- Keep implemented features distinct from planned features.
+- Describe available functionality and limitations accurately.
 - Design for accessibility, responsive layouts and bilingual content.
 - Validate catalogue data and document limitations.
 
-## Roadmap and documentation
+## Documentation
 
-See [Issues](https://github.com/MarikaMatala/The-Cultured-Vault/issues) for actionable work. Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
 
 ## License and branding
 
