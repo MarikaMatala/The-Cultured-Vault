@@ -48,7 +48,9 @@ The workflows check formatting, linting, TypeScript, tests, production build, ca
 
 ## Documentation
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes.
+- [Project roadmap](ROADMAP.md) — current implementation, design rationale and potential future directions.
+- [Changelog](CHANGELOG.md) — recorded project changes.
+- [Contributing guide](CONTRIBUTING.md) — guidance for proposed changes.
 
 ## License and branding
 
