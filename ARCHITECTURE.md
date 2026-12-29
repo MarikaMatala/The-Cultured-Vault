@@ -15,7 +15,23 @@ flowchart TD
   Migrations["Supabase migrations<br/>supabase/"] -.-> FutureDB["Potential backend/database"]
   Tests["Automated tests"] --> Quality["CI quality checks"]
   Scripts["Validation and maintenance scripts"] --> Quality
+  click Next "https://github.com/MarikaMatala/The-Cultured-Vault/blob/main/app/layout.tsx" "Open app/layout.tsx" _blank
+  click Page "https://github.com/MarikaMatala/The-Cultured-Vault/blob/main/app/page.tsx" "Open app/page.tsx" _blank
+  click Vault "https://github.com/MarikaMatala/The-Cultured-Vault/blob/main/components/vault-app.tsx" "Open components/vault-app.tsx" _blank
+  click I18n "https://github.com/MarikaMatala/The-Cultured-Vault/blob/main/lib/i18n.ts" "Open lib/i18n.ts" _blank
+  click Catalogue "https://github.com/MarikaMatala/The-Cultured-Vault/blob/main/lib/catalogue.ts" "Open lib/catalogue.ts" _blank
+  click Seed "https://github.com/MarikaMatala/The-Cultured-Vault/blob/main/data/catalog-seed.json" "Open data/catalog-seed.json" _blank
+  click Config "https://github.com/MarikaMatala/The-Cultured-Vault/blob/main/lib/config.ts" "Open lib/config.ts" _blank
+  click Legal "https://github.com/MarikaMatala/The-Cultured-Vault/tree/main/app/legal/" "Open app/legal/" _blank
+  click Migrations "https://github.com/MarikaMatala/The-Cultured-Vault/tree/main/supabase/" "Open supabase/" _blank
+  click Tests "https://github.com/MarikaMatala/The-Cultured-Vault/tree/main/tests/" "Open tests/" _blank
+  click Scripts "https://github.com/MarikaMatala/The-Cultured-Vault/tree/main/scripts/" "Open scripts/" _blank
+  click Quality "https://github.com/MarikaMatala/The-Cultured-Vault/tree/main/.github/workflows/" "Open .github/workflows/" _blank
 ```
+
+## Interactive diagram
+
+Select a diagram node to open its corresponding source file, folder or project page in GitHub. Links open in a new tab.
 
 ## Component map
 
