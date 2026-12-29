@@ -6,6 +6,11 @@ The Cultured Vault is an open-source project exploring a cross-media cultural ca
 
 > **Current status:** Read-only bilingual frontend demo backed by 93 seed entries. Authentication, personal libraries, ratings, reviews, catalogue APIs and production hosting are not connected. Supabase migrations are present as source-controlled foundations and have not been applied to a hosted production database.
 
+
+## Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for a Mermaid architecture diagram, component map and data-flow notes.
+
 ## Current demo
 
 The frontend provides a responsive Finnish/English catalogue experience using local seed data. It is a starting point for the broader concept, not a complete community platform.
